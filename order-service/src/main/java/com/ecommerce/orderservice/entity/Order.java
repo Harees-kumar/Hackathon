@@ -24,13 +24,17 @@ public class Order {
    private Double totalAmount;
    private String status;
    private String referenceId;
+   private String customerName;
+   private String shippingAddress;
 
-   public Order(List<OrderItem> orderItems, Double totalItemsAmount, Double totalAmount, Double taxAmount, String status, String referenceId) {
+   public Order(List<OrderItem> orderItems, Double totalItemsAmount, Double totalAmount, Double taxAmount, String status, String referenceId, String customerName, String shippingAddress) {
        this.orderItems = orderItems;
        this.totalItemsAmount = totalItemsAmount;
        this.totalAmount = totalAmount;
        this.taxAmount = taxAmount;
        this.status = status;
        this.referenceId = referenceId;
+       this.customerName = customerName;
+       this.shippingAddress = shippingAddress;
    }
 }

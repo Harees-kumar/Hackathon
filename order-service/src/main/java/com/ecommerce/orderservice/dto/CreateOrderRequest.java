@@ -3,5 +3,7 @@ import java.util.List;
 import lombok.Data;
 @Data
 public class CreateOrderRequest {
-    private List<OrderItemDto> orderItem;
+    private String customerName;
+    private String shippingAddress;
+    private List<OrderItemDto> orderItems;
 }

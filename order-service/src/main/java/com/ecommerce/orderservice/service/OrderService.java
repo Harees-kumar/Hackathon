@@ -24,11 +24,13 @@ public class OrderService {
     public OrderCreated createOrder(CreateOrderRequest orderRequest) {
         Order order = new Order();
         order.setStatus("Pending");
+        order.setCustomerName(orderRequest.getCustomerName());
+        order.setShippingAddress(orderRequest.getShippingAddress());
         double totalItemsAmount = 0;
 
         java.util.List<java.util.Map<String, Object>> inventoryUpdates = new java.util.ArrayList<>();
 
-        for(OrderItemDto item : orderRequest.getOrderItem()){
+        for(OrderItemDto item : orderRequest.getOrderItems()){
             OrderItem orderItem = new OrderItem();
             orderItem.setName(item.getName());
             orderItem.setPrice(item.getPrice());

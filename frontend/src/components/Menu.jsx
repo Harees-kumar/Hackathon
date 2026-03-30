@@ -10,49 +10,64 @@ function Menu({ products, addToCart }) {
     : products.filter(p => p.category === selectedCategory);
 
   return (
-    <div className="menu-container p-4">
-      <h2 className="mb-4 text-primary fw-bold" style={{ textShadow: "1px 1px 2px rgba(0,0,0,0.1)" }}>Our Menu</h2>
-      
-      <div className="btn-group mb-4 shadow-sm" role="group">
-        {categories.map(cat => (
-          <button 
-            key={cat}
-            type="button" 
-            className={`btn ${selectedCategory === cat ? 'btn-primary' : 'btn-outline-primary'}`}
-            onClick={() => setSelectedCategory(cat)}
-            style={{ transition: "all 0.3s ease", fontWeight: selectedCategory === cat ? 'bold' : 'normal' }}
-          >
-            {cat}
-          </button>
-        ))}
+    <div className="menu-container animate__animated animate__fadeIn">
+      <div className="d-flex justify-content-between align-items-center mb-5">
+        <h2 className="fw-bold text-dark m-0">Discover Our <span className="text-primary">Menu</span></h2>
+        
+        <div className="btn-group p-1 bg-white rounded-pill shadow-sm" role="group">
+          {categories.map(cat => (
+            <button 
+              key={cat}
+              type="button" 
+              className={`btn rounded-pill px-4 ${selectedCategory === cat ? 'btn-primary shadow-sm' : 'btn-light text-muted'}`}
+              onClick={() => setSelectedCategory(cat)}
+              style={{ transition: "all 0.3s ease" }}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="row g-4">
         {filteredProducts.map(product => (
           <div key={product.id} className="col-md-6 col-lg-4">
-            <div className="card h-100 shadow-sm border-0" style={{ transition: "transform 0.2s, box-shadow 0.2s", cursor: "pointer" }} onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-5px)"; e.currentTarget.style.boxShadow = "0 10px 20px rgba(0,0,0,0.1)"; }} onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 2px 4px rgba(0,0,0,0.05)"; }}>
-              <img src={product.image} className="card-img-top" alt={product.name} style={{ height: "200px", objectFit: "cover", borderTopLeftRadius: '0.375rem', borderTopRightRadius: '0.375rem' }} />
-              <div className="card-body d-flex flex-column">
-                <div className="d-flex justify-content-between align-items-start">
-                    <h5 className="card-title fw-bold">{product.name}</h5>
-                    <span className="badge bg-secondary mb-2">{product.packaging}</span>
+            <div className="card h-100 shadow-sm border-0 border-top border-5 border-primary rounded-4 overflow-hidden" 
+                 style={{ transition: "transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)", cursor: "default" }} 
+                 onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-10px)"; }} 
+                 onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; }}>
+              
+              <div className="position-relative">
+                <img src={product.image} className="card-img-top" alt={product.name} style={{ height: "220px", objectFit: "cover" }} />
+                <span className="position-absolute top-0 end-0 m-3 badge bg-dark opacity-75 rounded-pill px-3 py-2">
+                  {product.packaging}
+                </span>
+              </div>
+
+              <div className="card-body p-4 d-flex flex-column">
+                <h5 className="card-title fw-bold mb-1">{product.name}</h5>
+                <p className="card-text text-muted small mb-3">Delicious {product.category.toLowerCase()} prepared with the finest ingredients.</p>
+                
+                <div className="mt-auto d-flex justify-content-between align-items-center">
+                  <span className="h4 fw-bold text-primary mb-0">${product.price.toFixed(2)}</span>
+                  <button 
+                    className="btn btn-outline-primary rounded-pill px-4 fw-bold" 
+                    onClick={() => addToCart(product)}
+                  >
+                    Add
+                  </button>
                 </div>
-                <p className="card-text text-success fw-bold fs-5">${product.price.toFixed(2)}</p>
-                <button 
-                  className="btn btn-warning text-dark fw-bold mt-auto rounded-pill" 
-                  onClick={() => addToCart(product)}
-                  style={{ transition: "background-color 0.2s" }}
-                >
-                  Add to Cart
-                </button>
               </div>
             </div>
           </div>
         ))}
+        
         {filteredProducts.length === 0 && (
-            <div className="col-12 text-center text-muted mt-5">
-                <h5>No items found in this category.</h5>
-            </div>
+          <div className="col-12 text-center py-5">
+            <div className="display-1 text-muted opacity-25 mb-4">🍽️</div>
+            <h4 className="text-muted">No items found in this category.</h4>
+            <button className="btn btn-link" onClick={() => setSelectedCategory("All")}>Clear filters</button>
+          </div>
         )}
       </div>
     </div>
